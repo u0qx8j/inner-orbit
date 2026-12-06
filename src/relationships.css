@@ -1,0 +1,63 @@
+.relationship-panel { max-width: 900px; }
+.birth-profile-grid, .birth-fields, .chart-comparison, .aspect-cards { display: grid; gap: 14px; }
+.birth-profile-grid, .birth-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.birth-profile-grid { margin-top: 17px; }
+.birth-profile, .birth-editor, .aspect-card {
+  min-width: 0; background: #f7f0f8; border: 1px solid var(--line); border-radius: 14px; padding: 15px;
+}
+.birth-profile:nth-child(2), .aspect-card:nth-child(2) { background: #eef2ea; }
+.birth-profile h2, .birth-editor h2, .chart-section-heading h2 { color: var(--plum); font: 650 29px/1 var(--serif); }
+.birth-profile p { margin-block: 9px 2px; font-size: 14px; overflow-wrap: anywhere; }
+.birth-profile select { width: 100%; margin-top: 9px; }
+.profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.birth-editor { margin-top: 14px; background: #f9f4f4; }
+.birth-fields { margin-top: 13px; }
+.birth-fields label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; color: var(--plum); }
+.birth-fields input, .birth-fields select { width: 100%; min-width: 0; background: #fffdfa; }
+.birth-editor .chart-note { margin: 9px 0; }
+.chart-note, .chart-section-heading p, .aspect-card > p:not(.eyebrow) { color: var(--muted); font-size: 13px; line-height: 1.65; }
+.chart-placeholder { min-height: 82px; margin-top: 17px; display: flex; align-items: center; gap: 9px; padding-inline: 12px; border: 1px dashed var(--line); border-radius: 13px; color: var(--muted); font-size: 13px; }
+.chart-placeholder svg { color: var(--plum); flex: none; }
+.chart-section-heading { margin: 22px 0 11px; }
+.chart-section-heading p { margin-top: 4px; }
+.chart-comparison { grid-template-columns: minmax(180px, .92fr) minmax(0, 1fr); align-items: center; margin-bottom: 10px; }
+.chart-figure { min-width: 0; margin: 0; }
+.zodiac-wheel {
+  position: relative; isolation: isolate; border: 1px solid #ccb9d6; border-radius: 50%;
+  aspect-ratio: 1; width: min(100%, 310px); margin: 0 auto;
+  background: repeating-conic-gradient(from -90deg, #cdbbd755 0deg .7deg, #f5edf6 .7deg 30deg);
+}
+.zodiac-wheel::before, .zodiac-wheel::after { content: ''; position: absolute; border: 1px solid #d5c4dd; border-radius: 50%; pointer-events: none; }
+.zodiac-wheel::before { inset: 13%; background: #fbf6f7; }
+.zodiac-wheel::after { inset: 21%; background: radial-gradient(#edf1e9, #f8f0f4); }
+.zodiac-mark, .planet-dot { position: absolute; z-index: 1; transform: translate(-50%, -50%); }
+.zodiac-mark { font-size: clamp(12px, 2.7vw, 20px); color: #785d8c; line-height: 1; }
+.planet-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid white; box-shadow: 0 0 0 1px currentColor; }
+.chart-self { background: #744d90; color: #744d90; }
+.chart-friend { background: #5a8465; color: #5a8465; }
+.chart-figure figcaption { margin-top: 9px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 15px; font-size: 12px; color: var(--muted); }
+.chart-figure figcaption span { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.chart-figure figcaption i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.chart-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; color: var(--muted); text-align: left; }
+.chart-table th, .chart-table td { padding: 5px 5px; border-bottom: 1px solid #ebe2eb; overflow-wrap: anywhere; vertical-align: top; }
+.chart-table th { color: var(--plum); font-weight: 650; }
+.chart-table th:first-child { width: 29%; }
+.chart-aspects > .chart-table { width: calc(100% - 26px); margin: 0 13px 10px; }
+.chart-aspects .chart-table th:first-child { width: 60%; }
+.chart-aspects { margin-top: 13px; }
+.chart-aspects summary { font-size: 13px; font-weight: 650; }
+.chart-aspects summary::before { content: '+'; }
+.chart-aspects[open] summary::before { content: '−'; }
+.aspect-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.aspect-card h3 { margin: 7px 0 6px; font: 650 24px/1 var(--serif); color: var(--plum); }
+.aspect-card > p:not(.eyebrow) { margin-top: 5px; }
+
+@media (max-width: 640px) {
+  .birth-profile-grid, .chart-comparison { grid-template-columns: minmax(0, 1fr); }
+  .birth-fields { gap: 13px 9px; }
+  .birth-profile, .birth-editor, .aspect-card { padding: 12px; }
+  .zodiac-wheel { width: min(100%, 240px); }
+}
+@media (max-width: 370px) {
+  .birth-fields { grid-template-columns: 1fr; }
+}
