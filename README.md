@@ -55,9 +55,3 @@ pnpm preview    # 本地预览生产构建
 | [test](test) | 内容与交互逻辑、存储、时区和星盘单元测试 |
 
 技术栈为 React、Vite、React Router、Tailwind CSS、Framer Motion 和 Lucide。行星位置使用 Astronomy Engine 计算。 [Astronomy Engine 许可证](public/licenses/astronomy-engine.txt)
-
-已通过 22 项单元测试、生产构建以及 Chrome 桌面与移动视口回归。真实用户测试仍待开展。
-
-- [项目审计报告](docs/phase-3-audit.zh-CN.md)
-- [用户测试方案与记录模板](docs/user-testing.zh-CN.md)
-- [发布前验收清单](docs/release-checklist.zh-CN.md)
